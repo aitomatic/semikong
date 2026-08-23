@@ -1,0 +1,67 @@
+# Semicont Ontology Module: 06-osat-packaging-test/assembly_processes/backside_metallization
+# Contributes wafer backside metallization (BM) semantics, including e-beam evaporation.
+
+@prefix semicont-06-osat-packaging-test-assembly_processes-backside_metallization: <https://semicont.org/ontology/06-osat-packaging-test/00-assembly-processes/04-backside-metallization/#> .
+@prefix semicont-06-osat-packaging-test-assembly_processes: <https://semicont.org/ontology/06-osat-packaging-test/00-assembly-processes/#> .
+@prefix semicont-core: <https://semicont.org/ontology/00-shared#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+semicont-06-osat-packaging-test-assembly_processes-backside_metallization: a owl:Ontology ;
+    rdfs:label "backside metallization ontology" ;
+    rdfs:comment "Semantic module for wafer backside metallization (BM) in the semiconductor ontology." ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://semicont.org/ontology/00-shared> ;
+    dc:source "Industry-general knowledge of backside metallization processes" ;
+    dc:rights "Fair use: publicly known industry concepts" ;
+    prov:wasGeneratedBy <https://semicont.org/prov/activity/semicont-ontology-curation> ;
+    prov:generatedAtTime "2026-08-23"^^xsd:date .
+
+# Core process class
+semicont-06-osat-packaging-test-assembly_processes-backside_metallization:BacksideMetallizationProcess a owl:Class ;
+    rdfs:label "backside metallization" ;
+    rdfs:comment "Wafer backside metallization (BM), deposition of a metal layer on the thinned wafer backside to protect internal structure and circuitry, improve corrosion resistance, thermal dissipation, solderability, and impedance matching." ;
+    rdfs:subClassOf semicont-06-osat-packaging-test-assembly_processes:AssemblyProcess ;
+    rdfs:isDefinedBy semicont-06-osat-packaging-test-assembly_processes-backside_metallization: ;
+    prov:wasGeneratedBy <https://semicont.org/prov/activity/semicont-ontology-curation> ;
+    prov:generatedAtTime "2026-08-23"^^xsd:date .
+
+# Deposition method
+semicont-06-osat-packaging-test-assembly_processes-backside_metallization:ElectronBeamEvaporationProcess a owl:Class ;
+    rdfs:label "electron beam evaporation" ;
+    rdfs:comment "Backside metallization method using an electron beam to heat and evaporate metal in vacuum; metal atoms travel in a straight line and deposit on the wafer backside." ;
+    rdfs:subClassOf semicont-06-osat-packaging-test-assembly_processes-backside_metallization:BacksideMetallizationProcess ;
+    rdfs:isDefinedBy semicont-06-osat-packaging-test-assembly_processes-backside_metallization: ;
+    prov:wasGeneratedBy <https://semicont.org/prov/activity/semicont-ontology-curation> ;
+    prov:generatedAtTime "2026-08-23"^^xsd:date .
+
+# Metal stack as a material
+semicont-06-osat-packaging-test-assembly_processes-backside_metallization:BacksideMetalStack a owl:Class ;
+    rdfs:label "backside metal stack" ;
+    rdfs:comment "Metal or multi-layer metal stack deposited on the wafer backside (e.g. Au, Ag, Al, or Ti/Ni/Ag stacks), selected for ohmic contact, thermal, and solderability requirements." ;
+    rdfs:subClassOf semicont-core:Material ;
+    rdfs:isDefinedBy semicont-06-osat-packaging-test-assembly_processes-backside_metallization: ;
+    prov:wasGeneratedBy <https://semicont.org/prov/activity/semicont-ontology-curation> ;
+    prov:generatedAtTime "2026-08-23"^^xsd:date .
+
+# Defect concepts
+semicont-06-osat-packaging-test-assembly_processes-backside_metallization:BacksideMetallizationDefect a owl:Class ;
+    rdfs:label "backside metallization defect" ;
+    rdfs:comment "Defect introduced by backside metallization, including metal peeling and poor adhesion to the wafer backside." ;
+    rdfs:subClassOf semicont-core:Defect ;
+    rdfs:isDefinedBy semicont-06-osat-packaging-test-assembly_processes-backside_metallization: ;
+    prov:wasGeneratedBy <https://semicont.org/prov/activity/semicont-ontology-curation> ;
+    prov:generatedAtTime "2026-08-23"^^xsd:date .
+
+# Key properties
+semicont-06-osat-packaging-test-assembly_processes-backside_metallization:hasMetalStack a owl:DatatypeProperty ;
+    rdfs:label "has metal stack" ;
+    rdfs:comment "Metal stack composition deposited on the wafer backside." ;
+    rdfs:domain semicont-06-osat-packaging-test-assembly_processes-backside_metallization:BacksideMetallizationProcess ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy semicont-06-osat-packaging-test-assembly_processes-backside_metallization: ;
+    prov:wasGeneratedBy <https://semicont.org/prov/activity/semicont-ontology-curation> ;
+    prov:generatedAtTime "2026-08-23"^^xsd:date .
